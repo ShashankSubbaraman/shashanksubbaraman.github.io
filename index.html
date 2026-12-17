@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shashank Subbaraman | Mechanical Engineering</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="progress"></div><button id="motion" aria-pressed="true">Motion on</button>
+<header><a href="#home" class="brand" aria-label="Shashank Subbaraman, home">SS<span>.</span></a><nav><a href="#quantum">Quantum Space</a><a href="#mouse">MicroMouse</a><a href="#work">Projects</a><a href="#skills">Skills</a></nav><a href="Shashank_Subbaraman_Resume.pdf">Résumé ↗</a></header>
+<main id="home">
+<section class="hero">
+<div class="sky"><img src="assets/ranger-prime-476ebdcd60.webp" alt="Ranger Prime mission rendering"><canvas id="space" aria-label="Illustrative spacecraft, drag to rotate"></canvas></div>
+<div class="intro" id="about">
+<h1>Hi, I’m<br>Shashank<span>.</span></h1>
+<div class="identity"><img src="assets/portrait-bd70bfcea4.webp" alt="Shashank Subbaraman"><div><strong>Shashank Subbaraman</strong><small>Mechanical Engineering · UGA ’28</small></div></div>
+<p>I built spacecraft prototypes at Quantum Space. Now I lead the MicroMouse mechanical team at UGA. I want to build robots that can work in space.</p>
+<a class="btn" href="#quantum">Explore my work ↓</a></div>
+<div class="caption">01 / 02 &nbsp; Quantum Space <span id="label">Mission rendering</span></div>
+</section>
+<section id="quantum">
+<small>01 &nbsp; / &nbsp; Mechatronics intern &nbsp; · &nbsp; May – Aug 2026</small>
+<h2>Quantum Space<span>.</span></h2>
+<div class="split"><div>
+<h3>Finding conflicts before assembly</h3>
+<p>I built six full-scale spacecraft prototype panels and payload hardware for fit checks, technician training and harness-routing practice.</p>
+<p>I found six interface issues during CAD reviews and fit checks. In one case, two clamps looked fine in separate assemblies. When I compared the layouts, I saw they overlapped.</p>
+<p>I checked the engineers’ revised placement on the hardware. I also produced eight GD&amp;T drawings and assembly bills of materials for the clamps securing six wire harnesses.</p>
+</div>
+<figure><img src="assets/team.webp" alt="Quantum Space team at the integration bench"><figcaption>Rockville, Maryland · Summer 2026</figcaption></figure></div>
+<div class="gallery">
+<article><img loading="lazy" src="assets/optics-c70931d83a.webp" alt="Fabricated optical prototype"><h3>0.8 mm → &lt;0.1 mm</h3>I reduced optical misalignment by measuring each fit with calipers and adjusting the existing Creo geometry across four PLA and PETG prototypes.</article>
+<article><img loading="lazy" src="assets/headset.webp" alt="Magic Leap 2 headset"><h3>~13% less fabrication time</h3>I built Magic Leap 2 routing guidance in Unity and Vuforia for three subsystems so technicians could follow harness paths while looking at the hardware.</article>
+<article><img loading="lazy" src="assets/room.webp" alt="Two team members in the cleanroom"><h3>Inside the cleanroom</h3>I supported harness testing and thruster inspections alongside engineers and technicians.</article></div>
+<details><summary>100+ components in Creo and Windchill</summary>I built a reusable fastener and backshell library with parametric family tables and documented the models. CAD part insertion took roughly 40% less time.</details>
+</section>
+<section id="mouse">
+<small>02 &nbsp; / &nbsp; IEEE · Mechanical Team Lead · Aug 2026 – Present</small>
+<h2>MicroMouse<span>.</span></h2>
+<div class="viewer"><canvas id="robot" aria-label="Bulldog Byte earlier CAD assembly"></canvas><small id="status">Bulldog Byte · v26 · Earlier revision</small>
+<div class="controls"><label>Explode <input id="explode" type="range" min="0" max="100" value="0"></label><button id="reset">Reset view</button></div></div>
+<div class="split"><div><h3>Packaging the drivetrain</h3><p>I lead four mechanical team members and coordinate the PCB, chassis and drivetrain interfaces. I designed the bed plate around the existing board and drivetrain. The model above shows an earlier team assembly.</p>
+<p>On an 8 mm plywood maze prototype, I caught a 0.5 mm hole-position error before full-scale CNC routing.</p></div>
+<div class="box"><small>Current design · Ideal gearing</small><h3>20T → 70T &nbsp; / &nbsp; 3.5:1</h3><p>Module 0.3 gears · 25 mm wheels</p><label>Motor speed <output id="rpm">350 rpm</output><input type="range" id="motor" min="0" max="3500" step="35" value="350"></label><h3 id="wheel">100 rpm at the wheel</h3></div></div>
+</section>
+<section id="glove">
+<small>03 / CURO · Mechanical Design Lead · Feb – May 2026</small>
+<h2>Assistive navigation glove<span>.</span></h2>
+<div class="curo">
+<div class="viewer">
+<canvas id="hand" aria-label="Illustrative CURO glove assembly"></canvas>
+<div class="controls"><span>Drag to rotate</span><button id="flip">Flip glove</button><button id="front">Reset</button></div>
+</div>
+<div><small>Blindfolded trials · Center-to-center spacing</small>
+<h3>How far apart should the motors be?</h3>
+<p>I mounted optical sensors on the tips of the thumb, middle finger and pinky. Three coin motors provided directional vibration cues. The breadboard sat on the back of the hand, with power at the wrist.</p><p>Five people tried each layout three times. I tracked how often they mistook a vibration for another cue or felt unsure.</p>
+<div class="filters" aria-label="Motor spacing"><button data-mm="15" aria-pressed="false">15 mm</button><button data-mm="30" aria-pressed="true">30 mm</button></div>
+<div aria-live="polite"><strong id="errors">2 / 15</strong> incorrect or uncertain
+<div id="trials" aria-hidden="true"></div></div>
+<p>Doubling the spacing reduced these responses by 80% in our trials.</p>
+<figcaption>Illustrative CAD reconstruction · Estimated geometry · Simplified wiring and sensors</figcaption></div></div>
+<details><summary>Prototype photos &amp; wiring</summary>
+<p>I soldered the motor leads to length and reinforced the connections with heat shrink. We recorded no wire detachments over 15+ wear and removal cycles.</p>
+<img src="assets/glove-small-67d8d6d3c4.webp" alt="Wearable prototype"><img src="assets/electronics.webp" alt="Electronics on the bench"></details>
+</section>
+<section id="bionic">
+<small>04 / Smart Manufacturing and Robotics Lab · Oct 2026 – Present</small>
+<h2>Bionic hand<span>.</span></h2>
+<div class="curo">
+<div class="viewer" id="rig"><canvas id="fingers" aria-label="Five-finger cable actuation concept"></canvas>
+<div class="controls"><span>Drag to rotate</span><button id="side">Side view</button><button id="rest">Reset</button></div></div>
+<div><small>Robotics integration researcher</small>
+<h3>How does a cable bend a finger?</h3>
+<p>I modeled a five-finger hand in SolidWorks and printed the parts for assembly. I’m exploring how servos could pull cables to curl the fingers, with VR control as a longer-term goal.</p>
+<div id="drive"><label for="pull">Cable pull <output id="pct">25%</output></label>
+<input id="pull" type="range" min="0" max="100" value="25">
+<div class="filters"><button id="single" aria-pressed="true">Index finger</button><button id="grasp" aria-pressed="false">Whole hand</button></div></div>
+<p>The orange line traces the flexor cable. Pulling it on the palm side of the hinge creates a turning moment at each joint.</p>
+<figcaption>Illustrative model · Joint motion is simulated. The lab prototype is still being assembled.</figcaption></div></div>
+</section>
+<section id="gearbox">
+<small>05 / Fusion 360 · Mechanism study</small>
+<h2>Planetary gearbox<span>.</span></h2>
+<div class="curo"><div class="viewer" id="gearView"><canvas id="gears" aria-label="Planetary gear assembly with fixed ring"></canvas>
+<div class="controls"><span>Drag to rotate</span><button id="reverse">Flip</button><button id="gearReset">Reset</button></div></div>
+<div><small>Fixed ring · 6:1 reduction</small>
+<h3>Six turns in. One turn out.</h3>
+<p>Turn the orange sun gear and follow the black dots on the planets. Each gear spins on its own pin as the carrier moves the pins around the sun. Flip the assembly to see the carrier.</p>
+<div id="angles"><label for="turn">Sun · 16 teeth <output id="inputAngle">0°</output></label>
+<input id="turn" type="range" min="0" max="2160" step="6" value="0">
+<label for="turn">Carrier rotation <output id="outputAngle">0°</output></label></div>
+<details><summary>Inside the model</summary>The 80-tooth ring stays fixed, so the ideal reduction is 1 + 80/16 = 6. I used the same 32-tooth planet at all three pins for this visualization. The STEP export had a second sun gear at one pin.</details></div></div>
+</section>
+<section id="work"><small>06 / Projects &amp; research</small><h2>At the bench<span>.</span></h2>
+<div class="filters"><button aria-pressed="true">All</button><button>Robotics</button><button>Mechanisms</button><button>Research</button></div>
+<div id="list"></div>
+<div id="sidebuilds"><small>Side builds</small>
+<div class="minis">
+<article><video controls muted playsinline preload="none" poster="assets/launcher.jpg" src="assets/launcher.webm" aria-label="Ping-pong launcher competition footage"></video><div><h3>Ping-pong launcher</h3>Our $41 team build fed balls through a gate into two flywheels. We hit the target on 14 of 22 test shots.</div></article>
+<article><img loading="lazy" src="assets/wand.webp" alt="Wiring inside a handheld electronics build"><div><h3>Wand</h3>A look inside the handle, with the wiring and electronics exposed.</div></article>
+</div></div>
+</section>
+<section id="skills"><small>07 / Background</small><h2>Skills &amp; education<span>.</span></h2>
+<p>I’m pursuing a B.S. in Mechanical Engineering and an aerospace certificate at the University of Georgia. I graduate in May 2028.</p>
+<p>Outside the lab, I play soccer, travel and build LEGO Technic sets.</p>
+<details><summary>Design &amp; analysis</summary>SolidWorks, Onshape, Creo Parametric, Fusion 360, Siemens NX, Windchill, ANSYS Mechanical, MATLAB, Python and C++</details>
+<details><summary>Fabrication &amp; integration</summary>GD&amp;T, tolerancing, drawings, bills of materials, FDM printing, CNC routing, assembly, soldering and wire routing</details>
+</section>
+<footer><small>Available for Summer 2027 internships</small><h2>Get in touch<span>.</span></h2><a href="mailto:Shashanksubba06@gmail.com">Email ↗</a> &emsp; <a href="https://www.linkedin.com/in/shashanksubba/">LinkedIn ↗</a> &emsp; <a href="Shashank_Subbaraman_Resume.pdf">Résumé ↗</a></footer>
+</main><script src="app.js"></script><script defer src="three.js"></script><script defer src="model.js"></script><script defer src="scene.js"></script><script defer src="glove-data.js"></script><script defer src="glove.js"></script><script defer src="bionic.js"></script><script defer src="gear-data.js"></script><script defer src="gear.js"></script><script defer src="motion.js"></script></body></html>
