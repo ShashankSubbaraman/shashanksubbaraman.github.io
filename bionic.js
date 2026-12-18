@@ -96,7 +96,7 @@ function buildHand(T){
  }).observe(canvas)
  reset()
 }
-try{buildHand(THREE)}catch(error){
+nearModel('fingers','',()=>buildHand(THREE),()=>{
  $('drive').hidden=true
  $('rig').innerHTML='<img style="width:100%;height:100%;object-fit:contain" src="assets/hand.jpg" alt="Illustrative cable-driven hand">'
-}
+})

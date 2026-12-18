@@ -124,3 +124,6 @@ body{overflow-x:clip}
 section:not(.hero),footer{overflow:clip}
 #motion{opacity:.84}
 @media(max-width:760px){#motion{bottom:6px;right:6px;font-size:10px;padding:6px 10px}}
+[hidden]{display:none!important}
+.viewer[aria-busy=true] .controls{visibility:hidden}
+.viewer[aria-busy=true]::after{content:'Loading model…';position:absolute;left:5%;bottom:5%;font:12px monospace;color:#c6ceda;pointer-events:none}

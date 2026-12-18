@@ -51,4 +51,4 @@ function gearbox(T){
  }).observe(canvas)
  reset()
 }
-try{gearbox(THREE)}catch(e){$('gearView').innerHTML='<img src="assets/gears.jpg" alt="Planetary gearbox" style="width:100%;height:100%;object-fit:contain">';$('angles').hidden=true}
+nearModel('gears','gear-data.js',()=>gearbox(THREE),()=>{$('gearView').innerHTML='<img src="assets/gears.jpg" alt="Planetary gearbox" style="width:100%;height:100%;object-fit:contain">';$('angles').hidden=true})

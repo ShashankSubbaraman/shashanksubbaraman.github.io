@@ -9,13 +9,13 @@ function viewer(id,build){
  const light=new T.DirectionalLight(color,strength);light.position.set(x,y,z);scene.add(light)}
  const robot=id==='robot'
  build(root)
- let dragging=false,angle=0,tilt=0,dirty=true,visible=false
+ let dragging=false,angle=0,tilt=0,dirty=true,visible=true
  const resize=()=>{cam.aspect=canvas.clientWidth/canvas.clientHeight
  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false)
  cam.position.z=(robot?283:268)/Math.min(1,cam.aspect)
  cam.updateProjectionMatrix();dirty=true}
  new ResizeObserver(resize).observe(canvas);resize()
- new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(canvas)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;dirty=true}).observe(canvas)
  canvas.onpointerdown=e=>{dragging=true;canvas.setPointerCapture(e.pointerId)}
  canvas.onlostpointercapture=()=>dragging=false
  canvas.onpointermove=e=>{if(dragging){angle+=e.movementX*.012;tilt+=e.movementY*.01;dirty=true}}
@@ -25,7 +25,7 @@ function viewer(id,build){
  }else addEventListener('scroll',()=>dirty=true)
  function draw(t){
  requestAnimationFrame(draw)
- if(!visible||(!dirty&&(robot||reduced)))return
+ if(!dirty&&(!visible||robot||reduced))return
  dirty=false
  const shift=reduced?0:Math.min(1,scrollY/innerHeight)
  root.rotation.set((robot?.82:.34)+tilt,angle+(robot?-.82:-.52+shift*.85+(reduced?0:.12*Math.sin(t*.00045))),robot?0:.34,'YXZ')
@@ -78,5 +78,8 @@ function mouse(root){
  mesh.offset=new T.Vector3(...offsets[g]);root.add(mesh)
  }
 }
-try{viewer('space',satellite);viewer('robot',mouse)}
-catch(err){$('status').textContent='Bulldog Byte · Earlier revision · Still view';document.querySelector('.controls').style.display='none';console.warn(err)}
+try{viewer('space',satellite)}catch(e){console.warn('Spacecraft still view',e)}
+nearModel('robot','model.js',()=>viewer('robot',mouse),()=>{
+ $('status').textContent='Bulldog Byte · Earlier revision · Still view'
+ $('robot').parentElement.querySelector('.controls').hidden=true
+})

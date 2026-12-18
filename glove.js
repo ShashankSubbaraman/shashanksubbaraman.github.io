@@ -49,6 +49,6 @@ function initGlove(){
  $('front').onclick=reset
  $('flip').onclick=()=>{body.rotation.y+=Math.PI;draw()}
  redrawGlove=mm=>{if(Math.cos(body.rotation.y)>0)reset();body.children.forEach(m=>m.visible=m.name==='fixed'||m.name===String(mm));draw()}
- reset();redrawGlove(30)
+ reset();redrawGlove(Number(document.querySelector('[data-mm][aria-pressed="true"]').dataset.mm))
 }
-try{initGlove()}catch(e){$('hand').style.background='url(assets/glove-small-67d8d6d3c4.webp) center/contain no-repeat';document.querySelector('.curo .controls').style.display='none'}
+nearModel('hand','glove-data.js',()=>initGlove(),()=>{$('hand').style.background='url(assets/glove-small-67d8d6d3c4.webp) center/contain no-repeat';document.querySelector('.curo .controls').style.display='none'})

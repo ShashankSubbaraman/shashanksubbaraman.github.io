@@ -1,8 +1,22 @@
-Open index.html locally. No build step required.
-Edit index.html for the landing page, Quantum Space, MicroMouse and about. Edit app.js for project entries and calculator, style.css for layout and scene.js for lighting and interaction. model.js contains grouped, tessellated v26 geometry with illustrative colors. Group offsets are for visualization only. Three.js r128 is bundled under the MIT license.
-Before publishing, confirm the team permits distribution of the mesh and check the contact information in Shashank_Subbaraman_Resume.pdf. The original STEP file is excluded.
+# Shashank Subbaraman
 
-CURO section: glove.js renders the two layouts from glove-data.js. The motor centers are spaced at 15 and 30 mm. The glove is a visual reconstruction only. Wiring ends are schematic. The optional CadQuery source regenerates the web asset under v3/ and the 30 mm STEP assembly.
-Bionic hand is generated in bionic.js. It is a conceptual visualization with illustrative angles, not the laboratory CAD. The launcher clip is muted and shortened for web playback.
+[Mechanical engineering portfolio](https://shashanksubbaraman.github.io/) · University of Georgia
 
-V5: motion.js links scroll to the opening, galleries and mechanism controls. Manual interaction overrides that section for the session. Motion off disables automatic movement. gear.js uses the uploaded sun, ring, carrier and one 32T planet repeated at 120-degree intervals. The original export contained a duplicate sun at one pin. This animation illustrates ideal gearing only. The source STEP is not included.
+Selected work in spacecraft integration, mechanical design and robotics. The site uses static HTML, CSS, JavaScript and Three.js. No build tools are required.
+
+## Local preview
+
+Open `index.html` in a browser, or run `python3 -m http.server 8000` in this folder and visit [localhost](http://localhost:8000).
+
+## Editing
+
+- Edit the main sections in `index.html` and the filterable project list in `app.js`.
+- Keep the résumé filename `Shashank_Subbaraman_Resume.pdf` to update both links at once.
+- Adjust the layout in `style.css` and scrolling in `motion.js`. Motion can be disabled on the page.
+- Scene scripts use browser meshes or illustrative geometry. The native CAD files are excluded. The glove and hand are visual reconstructions, and the MicroMouse model shows an earlier revision.
+
+## Publishing
+
+GitHub Pages serves the root of the main branch. Verify the homepage, résumé and 3D controls after an update.
+
+Three.js is distributed under the MIT license in LICENSE-three.txt.
