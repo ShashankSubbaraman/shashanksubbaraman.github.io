@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css?v=micromouse-1"></head>
 <body><div id="progress"></div><button id="motion" aria-pressed="true">Motion on</button>
 <header><a href="#home" class="brand" aria-label="Shashank Subbaraman, home">SS<span>.</span></a><nav><a href="#quantum">Quantum Space</a><a href="#mouse">MicroMouse</a><a href="#work">Projects</a><a href="#skills">Skills</a></nav><a href="Shashank_Subbaraman_Resume.pdf">Résumé ↗</a></header>
 <main id="home">
@@ -42,13 +42,64 @@
 <details><summary>100+ components in Creo and Windchill</summary>I built a reusable fastener and backshell library with parametric family tables and documented the models. CAD part insertion took roughly 40% less time.</details>
 </section>
 <section id="mouse">
-<small>02 &nbsp; / &nbsp; IEEE · Mechanical Team Lead · Aug 2026 – Present</small>
+<small>02 &nbsp; / &nbsp; IEEE at UGA · Aug 2026 – Present</small>
+<div class="mouse-intro">
 <h2>MicroMouse<span>.</span></h2>
-<div class="viewer"><canvas id="robot" aria-label="Bulldog Byte earlier CAD assembly"></canvas><small id="status">Bulldog Byte · v26 · Earlier revision</small>
+<p>I lead the mechanical team building UGA’s maze-solving robot. We’re keeping last year’s circuit board and going from four wheels to two.</p>
+</div>
+<div class="viewer"><canvas id="robot" aria-label="Bulldog Byte, earlier four-wheel team assembly. Drag to rotate."></canvas><small id="status">Bulldog Byte · Earlier four-wheel design</small>
 <div class="controls"><label>Explode <input id="explode" type="range" min="0" max="100" value="0"></label><button id="reset">Reset view</button></div></div>
-<div class="split"><div><h3>Packaging the drivetrain</h3><p>I lead four mechanical team members and coordinate the PCB, chassis and drivetrain interfaces. I designed the bed plate around the existing board and drivetrain. The model above shows an earlier team assembly.</p>
-<p>On an 8 mm plywood maze prototype, I caught a 0.5 mm hole-position error before full-scale CNC routing.</p></div>
-<div class="box"><small>Current design · Ideal gearing</small><h3>20T → 70T &nbsp; / &nbsp; 3.5:1</h3><p>Module 0.3 gears · 25 mm wheels</p><label>Motor speed <output id="rpm">350 rpm</output><input type="range" id="motor" min="0" max="3500" step="35" value="350"></label><h3 id="wheel">100 rpm at the wheel</h3></div></div>
+<div class="mouse-study">
+<div class="mouse-copy">
+<div>
+<h3>What keeps the nose down?</h3>
+<p>Each motor used to drive two wheels. Switching to one wheel per side saves us two gears and some weight, but leaves the nose unsupported.</p>
+<p>I designed a bed plate in Fusion 360 around the existing board and drivetrain, with room for a front skid. I looked at PTFE so the skid could slide through turns. Keeping the center of mass low and ahead of the axle helps the nose stay down as the robot accelerates.</p>
+</div>
+<div>
+<h3>Why add one tooth?</h3>
+<p>I started with a 20-tooth pinion driving a 70-tooth gear. To reach 4 m/s on 25 mm wheels, the motor would need to spin at about 10,700 rpm. For an example motor with a 14,100 rpm free speed, my linear model leaves about 24% of stall torque at that point.</p>
+<p>Our team later chose 71 teeth for the larger gear. The reduction barely changes, but each pinion tooth now meets every tooth on the larger gear. That helps distribute wear.</p>
+<details class="fit-note">
+<summary>Would the gear clear the floor?</summary>
+<p>At module 0.5, a standard 70-tooth gear would be 36 mm across, larger than the wheel itself. I used module 0.3 in my study. That put the shafts 13.5 mm apart and brought the gear’s outside diameter down to 21.6 mm.</p>
+<p>With the gear centered on a 25 mm wheel, that leaves (25 − 21.6) ÷ 2 = <strong>1.7 mm</strong> of clearance before the tire compresses.</p>
+</details>
+</div>
+</div>
+<figure class="box gear-study" aria-labelledby="gear-title">
+<small id="gear-title">Drivetrain study · 25 mm wheel</small>
+<div class="pair-choice" role="group" aria-label="Choose a gear pair">
+<button type="button" data-teeth="70" aria-pressed="true">20T / 70T</button>
+<button type="button" data-teeth="71" aria-pressed="false">20T / 71T</button>
+</div>
+<div class="pairing">
+<svg id="tooth-map" viewBox="-100 -100 200 200" aria-hidden="true">
+<circle r="73" fill="none" stroke="#414b5a"/>
+<path id="other-teeth" stroke="#536071" stroke-width="4.5"/>
+<path id="met-teeth" stroke="currentColor" stroke-width="4.5"/>
+</svg>
+<div aria-live="polite" aria-atomic="true">
+<strong id="contacts">7 of 70 teeth</strong>
+<p id="contact-note">One pinion tooth meets seven teeth before the pattern repeats.</p>
+</div>
+</div>
+<div class="speed-study">
+<label for="motor">Example motor speed <output id="rpm" for="motor">10,700 rpm</output></label>
+<input type="range" id="motor" min="0" max="14000" step="50" value="10700">
+<div class="gear-result" aria-live="polite" aria-atomic="true">
+<div>Reduction<strong id="ratio">3.50:1</strong></div>
+<div>Wheel speed<strong id="wheel">3,057 rpm</strong></div>
+<div>Travel speed<strong id="linear">4.00 m/s</strong></div>
+</div>
+</div>
+<figcaption>Calculated speeds assume no wheel slip. The orange marks show the teeth that meet a single pinion tooth.</figcaption>
+</figure>
+</div>
+<div class="maze-note">
+<h3>Why I cut a test section first</h3>
+<p>To fit a 2.88 m maze on our CNC router, I explored a grid of 25 panels, each 576 mm square. For a test cut in 8 mm plywood, I selected the bit, clamped the stock and set the work zero. I measured the post holes by hand and caught a 0.5 mm offset that could have thrown off wall alignment across the maze.</p>
+</div>
 </section>
 <section id="glove">
 <small>03 / CURO · Mechanical Design Lead · Feb – May 2026</small>
@@ -114,4 +165,4 @@
 <details><summary>Fabrication &amp; integration</summary>GD&amp;T, tolerancing, drawings, bills of materials, FDM printing, CNC routing, assembly, soldering and wire routing</details>
 </section>
 <footer><small>Available for Summer 2027 internships</small><h2>Get in touch<span>.</span></h2><a href="mailto:Shashanksubba06@gmail.com">Email ↗</a> &emsp; <a href="https://www.linkedin.com/in/shashanksubba/">LinkedIn ↗</a> &emsp; <a href="Shashank_Subbaraman_Resume.pdf">Résumé ↗</a></footer>
-</main><script src="app.js"></script><script defer src="three.js"></script><script defer src="load-models.js"></script><script defer src="scene.js"></script><script defer src="glove.js"></script><script defer src="bionic.js"></script><script defer src="gear.js"></script><script defer src="motion.js"></script></body></html>
+</main><script src="app.js?v=micromouse-1"></script><script defer src="three.js"></script><script defer src="load-models.js"></script><script defer src="scene.js"></script><script defer src="glove.js"></script><script defer src="bionic.js"></script><script defer src="gear.js"></script><script defer src="motion.js"></script></body></html>
