@@ -1,6 +1,6 @@
 # Shashank Subbaraman
 
-[Mechanical engineering portfolio](https://shashanksubbaraman.github.io/) · University of Georgia
+[Mechanical engineering portfolio](https://shashankxsubba.github.io/) · University of Georgia
 
 Selected work in spacecraft integration, mechanical design and robotics. The site uses static HTML, CSS, JavaScript and Three.js. No build tools are required.
 
